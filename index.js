@@ -138,12 +138,30 @@
 
 // 12. Write a function that returns a promise which resolves after 3 seconds with a 'Success' message.
 
-// const SuccessMessage = () => {
-//   setTimeout(() => {
-//     console.log("Success");
-//   }, 3000);
-// };
-// SuccessMessage();
+const SuccessMessage = (shouldSucceed = true) => {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (shouldSucceed) {
+        console.log("Success");
+        resolve("عملية تمت بنجاح");
+      } else {
+        console.log("Error");
+        reject("حدث خطأ أثناء العملية");
+      }
+    }, 3000);
+  });
+};
+async function run() {
+  try {
+    const result = await SuccessMessage(true);
+    console.log("TRY:", result);
+  } catch (error) {
+    console.log("CATCH:", error);
+  }
+}
+
+run();
+
 
 // 13. Write a function to find the largest number in an array. 
 
