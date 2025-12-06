@@ -1,16 +1,17 @@
+function findKthPositive(arr, k) {
+  let missingCount = 0;
+  let current = 1;
+  let i = 0;
 
-const createCounter = (init) => {
-  let current = init;
-  return {
-    increment: () => ++current,
-    decrement: () => --current,
-    reset: () => (current = init),
-  };
-};
-
-const counter = createCounter(4)
-
-console.log(counter.increment());
-console.log(counter.reset());
-console.log(counter.decrement());
-
+  while (true) {
+    if (i < arr.length && arr[i] === current) {
+      i++;
+    } else {
+      missingCount++;
+      if (missingCount === k) {
+        return current;
+      }
+    }
+    current++;
+  }
+}

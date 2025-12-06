@@ -1,181 +1,146 @@
-// 1. Convert the string "123" to a number and add 7. 
+const path = require("path");
+const fs = require("fs")
+const EventEmitter = require("events");
+const emitter = new EventEmitter();
+const os = require("os");
 
-// const add = (str, x) => {
-//     const y = Number(str);
-//     const result = y + x;
-//     console.log(result);
+
+
+// 1. Write a function that logs the current file path and directory.
+
+// function logCurrentPath() {
+//   console.log(__filename);
+//   console.log(__dirname);
 // }
-// add("123", 7);
-// add("200", 10);
+// logCurrentPath();
 
-// 2. Check if the given variable is falsy and return "Invalid" if it is.
+// 2. Write a function that takes a file path and returns its file name.
 
-// const checkVariable = (variable) => {
-//     if (variable) {
-//         console.log("valid");
-//     } else {
-//         console.log("Invalid");
-//     }
-// }
-// checkVariable([]);
-// checkVariable(null);
+// const getFileName = (filePath) => path.basename(filePath);
+// console.log(getFileName("/user/files/mahmoud.pdf"));
 
-// 3. Use for loop to print all numbers between 1 and 10, skipping even numbers using continue
+// 3. Write a function that builds a path from an object
 
-// const printNumbers = () => {
-//     for (let i = 1; i <= 10; i++) {
-//         if (i % 2 === 0) {
-//             continue;
-//         }
-//         console.log(i);
-//     }
-// }
-// printNumbers();
+// const buildPath = (fileObj) => path.format(fileObj);
+// console.log(buildPath({ dir: "/folder", name: "app", ext: ".js" }));
 
-// 4. Create an array of numbers and return only the even numbers using filter method.
+// 4. Write a function that returns the file extension from a given file path.
 
-// const filterNumbers = (numbers) => {
-//     console.log(numbers.filter(number => number % 2 === 0));
-// }
-// filterNumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-// filterNumbers([11, 22, 30, 41, 15,100]);
+// const getFileExtension = (filePath) => path.extname(filePath);
+// console.log(getFileExtension("/docs/read.pdf")); 
 
-// 5. Use the spread operator to merge two arrays, then return the merged array.
+// 5. Write a function that parses a given path and returns its name and ext.
 
-// const mergeArrays = (x,y) => {
-//     console.log([...x, ...y]);
-// }
-// mergeArrays([1, 2, 3], [4, 5, 6]);
-
-// 6. Use a switch statement to return the day of the week given a number (1 = Sunday …., 7 = Saturday).
-
-// const getDayOfWeek = (num) => {
-//     switch (num) {
-//         case 1:
-//             console.log("Sunday");
-//             break;
-//         case 2:
-//             console.log("Monday");
-//             break;
-//         case 3:
-//             console.log("Tuesday");
-//             break;
-//         case 4:
-//             console.log("Wednesday");
-//             break;
-//         case 5:
-//             console.log("Thursday");
-//             break;
-//         case 6:
-//             console.log("Friday");
-//             break;
-//         case 7:
-//             console.log("Saturday");
-//             break;
-//         default:
-//             console.log("Invalid day number");
-//     }
-// }
-// getDayOfWeek(1)
-// getDayOfWeek(5)
-// getDayOfWeek(10)
-
-// 7. Create an array of strings and return their lengths using map method
-
-// const getLengths = (items) => {
-//   const lengths = items.map((item) => {
-//     if (typeof item === "string") {
-//       return item.length;
-//     }
-//     return "not string";
-//   });
-//   console.log(lengths);
+// const parseFilePath = (filePath) => {
+//   const { name, ext } = path.parse(filePath);
+//   return { Name: name, Ext: ext };
 // };
-// getLengths(["hello", "world", "javascript"]);
-// getLengths(["apple",1, null, true]);
+// console.log(parseFilePath("/home/app/index.js"));
 
-// 8. Write a function that checks if a number is divisible by 3 and 5.
+// 6. Write a function that checks whether a given path is absolute.
 
-// const checkDivisibility = (num) => {
-//     if (num % 3 === 0 && num % 5 === 0) {
-//         console.log("Divisible by both");
-//     } else if (num % 3 === 0) {
-//         console.log("Divisible by 3");
-//     } else if (num % 5 === 0) {
-//         console.log("Divisible by 5");
-//     } else {
-//         console.log("Not divisible by 3 and 5");
+// const isAbsolutePath = (filePath) => path.isAbsolute(filePath);
+// console.log(isAbsolutePath("/home/user/file.txt")); 
+// console.log(isAbsolutePath("user\file.txt")); 
+
+// 7. Write a function that joins multiple segments
+
+// const joinSegments = (...segments) => path.join(...segments);
+// console.log(joinSegments("user", "files", "mahmoud.pdf"));
+
+// 8. Write a function that resolves a relative path to an absolute one.
+
+// const resolvePath = (relativePath) => path.resolve(relativePath);
+// console.log(resolvePath("./user/files/mahmoud.pdf"));
+// console.log(resolvePath("/user/files/mahmoud.pdf"));
+
+// 9. Write a function that joins two paths.
+
+// const joinPaths = (path1, path2) => path.join(path1, path2);
+// console.log(joinPaths("/user", "files/mahmoud.pdf"));
+
+// 10. Write a function that deletes a file asynchronously.
+
+// const deleteFile = (filePath) => {
+//   fs.unlink(filePath, (err) => {
+//     if (err) {
+//       console.error(`Error deleting file: ${err.message}`);
+//       return;
 //     }
-// }
-// checkDivisibility(15)
-// checkDivisibility(9)
-// checkDivisibility(20)
-// checkDivisibility(1)
+//     console.log(`The file ${filePath} is deleted.`);
+//   });
+// };
+// deleteFile("/path/to/file.txt");
 
-// 9. Write a function using arrow syntax to return the square of a number 
+// 11. Write a function that creates a folder synchronously.
 
-// const square = (num) =>  num **2;
-// console.log(square(2));
-// console.log(square(5));
-
-// 10.Write a function that destructures an object to extract values and returns a formatted string.
-
-// const formatString = ({ name, age }) => `${name} is ${age} years old`;
-// console.log(formatString({ name: "Mahmoud", age: 24 }));
-
-// 11.Write a function that accepts multiple parameters (two or more) and returns their sum.
-
-// const sumNumbers = (...nums) => {
-//    let total = 0;
-//   for (let i = 0; i < nums.length; i++) {
-//     total += nums[i];
+// const createFolder = (folderPath) => {
+//   try {
+//     fs.mkdirSync(folderPath);
+//     console.log("Successfully created folder");
+//   } catch (err) {
+//     console.error(`Error creating folder: ${err.message}`);
 //   }
-//   console.log(total);
-// }
-// sumNumbers(1,2)
-// sumNumbers(4,5,6)
-// sumNumbers(10,20,10,20,40)
+// };
+// createFolder("./folder");
 
-// 12. Write a function that returns a promise which resolves after 3 seconds with a 'Success' message.
+// 12. Create an event emitter that listens for a "start" event and logs a welcome message.
 
-const SuccessMessage = (shouldSucceed = true) => {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      if (shouldSucceed) {
-        console.log("Success");
-        resolve("عملية تمت بنجاح");
-      } else {
-        console.log("Error");
-        reject("حدث خطأ أثناء العملية");
-      }
-    }, 3000);
-  });
-};
-async function run() {
-  try {
-    const result = await SuccessMessage(true);
-    console.log("TRY:", result);
-  } catch (error) {
-    console.log("CATCH:", error);
-  }
-}
+// emitter.on("start", () => {
+//   console.log("Welcome event triggered!");
+// });
+// emitter.emit("start");
 
-run();
+// 13. Emit a custom "login" event with a username parameter.
 
+// emitter.on("login", (username) => {
+//   console.log(`User logged in: ${username}`);
+// });
+// emitter.emit("login", "Ahmed");
 
-// 13. Write a function to find the largest number in an array. 
+// 14. Read a file synchronously and log its contents. 
 
-// const findLargest=(arr)=>  Math.max(...arr);
-// console.log(findLargest([1, 3, 7, 2, 4]));
-// console.log(findLargest([10, 50, 3, 99, 7]));
+// const readFileSyncLog = (filePath) => {
+//   try {
+//     const data = fs.readFileSync(filePath, "utf-8");
+//     console.log(`the file content => "${data}"`);
+//   } catch (err) {
+//     console.error("Error reading file:", err.message);
+//   }
+// };
+// readFileSyncLog("./notes.txt");
 
-// 14. Write a function that takes an object and returns an array containing only its keys.
+// /15. Write asynchronously to a file.
 
-// const getKeys = (obj) =>  Object.keys(obj);
-// console.log(getKeys({ name: "Mahmoud", age: 24, job: "Frontend" }));
+// const writeFileAsync = (filePath, content) => {
+//   fs.writeFile(filePath, content, "utf8", (err) => {
+//     if (err) {
+//       console.error("Error writing file:", err.message);
+//     } else {
+//       console.log("File saved successfully.");
+//     }
+//   });
+// };
+// writeFileAsync("./data.txt", "Async save");
 
-// 15. Write a function that splits a string into an array of words based on spaces. 
+// 16. Check if a directory exists
 
-// const splitString = (str) => str.split(" ");
-// console.log(splitString("Hello World"));
-// console.log(splitString("I am Mahmoud FrontEnd Developer"));
+// const checkDirExists = (dirPath) => {
+//   try {
+//     fs.accessSync(dirPath);
+//     console.log(true);
+//   } catch (err) {
+//     console.error(false);
+//   }
+// };
+// checkDirExists("./folder");
+
+// 17. Write a function that returns the OS platform and CPU architecture.
+
+// const getOSInfo = () => {
+//   return {
+//     Platform: os.platform(),
+//     Arch: os.arch(),
+//   };
+// };
+// console.log(getOSInfo());
